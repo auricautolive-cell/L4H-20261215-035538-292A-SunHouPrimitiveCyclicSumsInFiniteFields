@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "q = 7 的域不触发后件。最小的合格域阶是 q = 8，由 𝔽₂ 上不可约三次式 x³+x+1 的商域实现。q = 9 的扩域也在范围内，正式命题对域阶没有上界。",
+      "clause": "finite-field",
+      "conclusion": "合格的 F 各自承担同一形式的存在性义务。任意宇宙中的有限域可经等势双射把域结构搬到小类型 Fin q。该同构保持加法、幂、1、基数和枚举，即可在两边传递结论。",
+      "definitions": "Field F 给出域运算和 0 ≠ 1，Fintype F 给出载体全体元素的有限性，Fintype.card F 计算载体基数。有限域的阶由域的载体确定，为素数幂 p^r，r ≥ 1。",
+      "dependencies": "有限域结构给出加法与乘法，有限类型基数既用于前件也决定索引和乘法群阶。小类型代表的传递使用有限集合与 Fin q 的等价及域结构沿等价的搬运。",
+      "hypotheses": "Field F、Fintype F 和 q > 7 一起构成题设。域阶可以是合数，特征可以是 2。纸面的 𝔽_q 表示任一阶为 q 的有限域。",
+      "nonvacuity": "备注给出 𝔽₉ = 𝔽₃[x]/(x²+1)。x²+1 在 𝔽₃ 中无根，商域有 9 个元素，故其存在性义务实际触发。备注列出该域的一个见证和一个 11 阶素域见证。",
+      "quantifiers": "先全称量化域 F、其 Field F 结构及其 Fintype F 结构。对每一个这样的域，令 q = |F|，在 q > 7 时再要求该域有见证。特征和扩张次数均可随 F 而变。",
+      "scope_and_credit": "README 第 13 行及 Target 第 4 行对应孙智伟、侯庆虎共同提出的第一部分的任意有限域。论文在评注 3.5(a) 明确用九阶扩域举例。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 𝔽₇ 中本原元为 3、5，顶点 5 的唯一合法不同邻点是 0，因为 5+0 = 5，而为得到 3 所需的邻点恰为 5。在长度 7 的循环中该顶点需两个不同邻点，因此把阈值改成 q ≥ 7 会加入一个失败域。q = 8 被纳入，545 是评注的检验界。",
+      "clause": "strict-order-bound",
+      "conclusion": "两个方向都对同一批域要求循环见证。q = 7 时 Lean 后件由假前件免除，q = 8 时必须有完整循环及逐边的乘法生成条件。",
+      "definitions": "纸面 q 是域的元素个数，故 q > 7 与 Lean 的 7 < Fintype.card F 表达同一自然数序条件，即 q ≥ 8。",
+      "dependencies": "域阶提供自然数前件，1 是乘法单位元。八阶见证利用特征 2 时映射 x ↦ x+1 的无不动点对合和素数阶群的元素阶性质。七阶边界计算使用模 7 的乘法阶及加法。",
+      "hypotheses": "Field F 与 Fintype F 先给出一个真正的有限域。前件只检查其阶大于 7。成立时 q−1 ≥ 7，后续自然数减法给出乘法群的通常阶数。",
+      "nonvacuity": "在 𝔽₈ 中任意两个不同元素的和非零，因为特征为 2，且非零乘法群阶为素数 7。每个邻和还须避开乘法单位元 1。可把加上 1 得到的四个互斥顶点对分别写作 (u_j,u_j+1)，j = 1,…,4，再用 (u₁,u₂,u₃,u₄,u₁+1,u₂+1,u₃+1,u₄+1) 作循环。每条边连接不同的对，因此其和既非 0 也非 1，乘法阶为 7。 取 𝔽₂[x]/(x³+x+1) 中 (u₁,u₂,u₃,u₄) = (0,x,x²,x+x²)，闭合边的和为 x²+x+1。按常数项在最低位的二进制坐标表示，该循环的八条边值是 (2,6,2,7,2,6,2,7)，逐个相乘复算得到其乘法阶均为 7。",
+      "quantifiers": "对每个给定的 F 计算 q = Fintype.card F，只在自然数严格不等式 7 < q 成立时要求 ∃ a。前件中的 q 由 F 决定。",
+      "scope_and_credit": "严格阈值来自孙智伟、侯庆虎的第一部分。七阶排除的算术核对和八阶构造是本次审查的边界证据。评注 3.5(a) 的有界报告仍归原文。https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 q = 7 时前件为假，取该域不构成否证。对于合法 q，候选编号可多于一个，存在量词不要求唯一性，也不把第 0 项固定为域中的 0。",
+      "clause": "field-dependent-witness",
+      "conclusion": "纸面若给出一份编号，可依次将 Fin q 的第 k 个索引映到纸面的第 k+1 项。Lean 若给出 a，则按索引自然次序读为原编号。经典否定形式是存在一个 q > 7 的有限域，使每个候选等价至少有一条边不满足本原条件。",
+      "definitions": "a 在每个给定 F 中是一份编号，即题面的列表。P(F,a,i) 表示第 i 项与循环后继的和有乘法阶 q−1。",
+      "dependencies": "构造和读回编号使用 Fin q 的自然次序、有限类型等价和循环后继。验证后件还需要该具体编号的加法和本原性检查。否定形式使用经典量词否定。",
+      "hypotheses": "只对 q > 7 的 F 取见证。对具体 a 的候选条件是它构成等价，随后逐边满足本原元条件。",
+      "nonvacuity": "同一公式可分别使用原文的九阶和十一阶循环。以 11 阶为例，固定一份完整见证 (0,6,7,1,5,3,10,8,9,4,2)，其所有边值均落在 {2,6,7,8}，因此一次选择同时满足每条边。",
+      "quantifiers": "顺序为 ∀ F [Field F] [Fintype F]，q > 7 → ∃ a : Fin q ≃ F，∀ i : Fin q，P(F,a,i)。同一个 a 必须使其全部 i 的检查通过。见证可随 F 选择。",
+      "scope_and_credit": "作者在第 10 页先写 For any finite field，再写 there is a numbering。本条落实孙智伟与侯庆虎第一部分的量词次序，论文的两个见证属于各自的域。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 q = 8 时名单长度是 8，索引 0 与 7 各出现一次。纸面第 1 项和第 q 项均为见证自身选出的元素。转动原文的十一阶见证即可把零置于中间而保留同一组循环边。",
+      "clause": "full-field-numbering",
+      "conclusion": "纸面的全域无重复编号和等价可双向转换。由满射有且仅有一个索引映至 0。邻接零元的两个顶点各自必须是本原元，因为这两条边的和就是那两个顶点的值。",
+      "definitions": "Fin q 对应整数索引 0,…,q−1。≃ 是类型等价，其正反映射互逆。纸面由 a_{k+1} 对应 Lean 的 a k，单射给出各不重复，满射给出遍历全域。",
+      "dependencies": "Fintype.card F 使长度与值域大小吻合。Equiv 的逆律给出遍历的存在性和唯一性。原文实例的九阶坐标计算在 x² = −1 的商域中解释。",
+      "hypotheses": "等价的值域是 F，故包含零元、单位元及所有其他元素。乘法生成条件施加在邻和上，因此列表内允许且恰好含有一次 0。",
+      "nonvacuity": "用系数顺序 (常数项, x 的系数) 表示原文九阶循环，得到 ((0,0),(1,2),(1,0),(0,2),(2,2),(2,0),(2,1),(0,1),(1,1))，其 9 个元素覆盖 𝔽₃²，每对一次。转动十一阶见证得到 (2,0,6,7,1,5,3,10,8,9,4)，其中零在第二项。",
+      "quantifiers": "给定每个满足 q > 7 的 F，存在 a : Fin q ≃ F。对每个 x ∈ F，有唯一 i : Fin q 使 a i = x，即 i = a.symm x。",
+      "scope_and_credit": "第 10 页写 all the elements of 𝔽_q，九阶和十一阶的题附实例均显式包含 0。两例见孙智伟论文的评注，猜想共同归功于孙智伟、侯庆虎。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i 的自然数值从 0 到 q−1，首条边是 a₁+a₂，普通索引的末条边是 a_{q−1}+a_q，最后一个索引负责闭合边。q = 8 时恰有 8 次检查。",
+      "clause": "all-adjacent-sums",
+      "conclusion": "索引域恰有 q 个位置，因此纸面列出的 q 个和全部受到同一乘法生成条件。边值可重复。因为 𝔽_qˣ 只有 q−1 个元素，在成功的 q 条边中必有重复边值。",
+      "definitions": "将 i 的数值记为 k。finRotate q 把 k 送到 (k+1) mod q。对 k < q−1，Lean 的 a i + a (finRotate q i) 对应 a_{k+1}+a_{k+2}。当 k = q−1，得到 a_q+a₁。",
+      "dependencies": "有限索引的循环后继由 finRotate 给出，随后应用 a 在 F 中加法，再以本原性谓词检查。边值允许重复与编号为双射同时成立，因为二者分别作用于加法所得边值和顶点。",
+      "hypotheses": "a 已是全域编号，且 q > 7，足以保证每个位置和后继位置都存在且不同。和是在有限域加法下解释。",
+      "nonvacuity": "原文十一阶循环的边值依顺序为 (6,2,8,6,8,2,7,6,2,6,2)。重复值 6、2 和 8 仍分别通过每次出现时的本原性检查。",
+      "quantifiers": "固定 F 和同一个 a 后，对每个 i : Fin q 执行本原性检查。全称 i 的作用域在存在 a 的内部。",
+      "scope_and_credit": "README 第 5 行的 each of 和 Target 第 7–8 行对齐原文 all the q sums。十一阶数据依照论文的循环独立复算。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "普通递增分支的末条边从 a_{q−1} 到 a_q，回绕分支从 a_q 到 a₁，二者都进入全称。Fin q 中允许的最后自然数索引为 q−1。",
+      "clause": "closing-edge",
+      "conclusion": "Lean 在最后索引明确检查 IsPrimitiveRoot (a_q+a₁) (q−1)。因此全称条件对应闭合循环。对同一循环作整体旋转保留全部边值。",
+      "definitions": "在 q > 0 时，finRotate q 将最后索引 q−1 送到 0。若使用纸面一基索引，a(q−1) 是 a_q，a(0) 是 a₁。",
+      "dependencies": "本条依赖 finRotate 的末索引回绕，以及全称 i 对末索引的实例化。第一部分加法交换，倒读循环也保留边和。原文第二部分的有向差对同一见证则依赖顺序。",
+      "hypotheses": "q ≥ 8 保证末项和首项是两个不同的索引。a 为等价，也保证两个顶点不同。首尾的域值由 a 自身确定。",
+      "nonvacuity": "原文十一阶循环闭合边为 2+0 = 2，阶为 10。独立对照取 (0,2,4,3,5,1,6,7,10,8,9)，内部十个和为 (2,6,7,8,6,7,2,6,7,6)，均为本原元，闭合和 9+0 = 9 的阶为 5。该编号在完整条件下失败。",
+      "quantifiers": "∀ i : Fin q 特别包括最后索引 i = q−1。闭合边使用同一个 a 的末项和首项，成立条件与所有内部边相同。",
+      "scope_and_credit": "原文第 10 页明确写出 a_q+a₁。论文评注给出的十一阶循环由原作者提供，内部边通过而闭合边失败的对照是本次独立计算。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s = 0 违反正指数幂等于 1。s = 1 虽满足相应幂等式，却因 1^(1)=1 且 q−1 ∤ 1 而失败。八阶域的乘法群阶为 7，六个非零非单位元为本原元。",
+      "clause": "primitive-order",
+      "conclusion": "两种语言的乘法群生成元和 Lean 精确乘法阶条件等价。每条邻和的正幂遍历全部非零元。第一部分的相同本原性概念覆盖奇特征及特征 2 的扩域。",
+      "definitions": "q−1 > 0。因为 s^(q−1)=1，s 非零，故 s 对应 𝔽_qˣ 的一个元素。其最小正返回指数由两个条件恰好限定为 q−1。群有 q−1 个元素，所以该可逆元素生成的循环子群的大小等于全群大小，即 s 生成 𝔽_qˣ。反向，生成元的准确阶是群阶 q−1，任何返回指数都被该阶整除。",
+      "dependencies": "幂式与整除式来自 IsPrimitiveRoot 的含义。通过域中非零元素与单位群元素一一对应，利用有限群中元素阶等于所生成子群的大小，即可在两种表述间转换。冻结声明从 Mathlib 取得谓词。",
+      "hypotheses": "Field F 及有限性给出非零乘法群的阶为 q−1。7 < q 保证 q−1 至少为 7，且自然数减法与基数减一一致。",
+      "nonvacuity": "在 𝔽₉ 中，四个本原元是 ±x±1。任一个都满足 (±x±1)^4 = −1，故乘法阶为 8。作为对照 x² = −1，x 的阶是 4，虽然 x^8 = 1，精确阶检查仍会拒绝它。𝔽₁₁ 的四个本原元为 2、6、7、8。",
+      "quantifiers": "对见证 a 的每条边令 s 为邻和。IsPrimitiveRoot s (q−1) 要求 s^(q−1)=1，且对任意 m ∈ ℕ，若 s^m=1 则 (q−1) ∣ m。每条边分别受此要求。",
+      "scope_and_credit": "中文的“本原元”与两种语言陈述中“乘法群的生成元”对应论文 primitive elements of 𝔽_q。九阶本原元列表及十一阶数据属评注 3.5(a)，共同提出的猜想归孙智伟和侯庆虎。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c67dbb3e18d4d832372872943213a7d493a26e8a4b70873657be8949fe3c7235",
+  "repository": "lean4human/L4H-20261215-035538-292A-SunHouPrimitiveCyclicSumsInFiniteFields",
+  "reviewer_operation": "site-review-Uj-9bFZaubAUG6h9PiJDlK0X-Rj5YcHaA-J-LzDAwz8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 共 19 页，重算 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录 identity.json 及实现回执一致。第 1 页题名为 Some new problems in additive combinatorics，作者 Zhi-Wei Sun，期刊为 Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155，页眉载 arXiv:1309.1679v9 和 2020 年 3 月 2 日。平台所列 DOI 使用 arXiv 号 1309.1679 的 DOI 形式 10.48550/arXiv.1309.1679，定位链接指向固定 v9。第 10 页题头明确注明与 Qing-Hu Hou 共同提出。第一部分日期为 2013-09-05，第二部分日期为 2013-09-07。2019 是期刊年份，2020 是固定 arXiv 版次年份，2013 是提出年份。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=10\n\n第一部分单独断言 ∀ F (q = |F| > 7)，∃ a : Fin q ≃ F，∀ i，a(i)+a(i+1 mod q) 在 Fˣ 中有准确阶 q−1。源清单和实现回执对应固定文本第 418–423 行。闭合项为 a_q+a₁，首尾值自由，零须恰好列一次。原文写 primitive elements，双语登记皆以乘法群生成元表达，Target 用 IsPrimitiveRoot 和 q−1。题设涵盖素数幂。q = 7 被严格排除，q = 8 纳入。第一部分由正向编号到等价及反向读回列表的构造给出两向意义对应。https://arxiv.org/pdf/1309.1679v9#page=10\n\n同页第二部分只有一个共同域条件 p = 2n+1 为奇素数，随后各自使用 there is。邻和断言为 ∀ p,n，若 p 为素数且 p = 2n+1 > 19，则 ∃ s 为 1,…,n 的置换，使 ∀ k = 1,…,n，s_k+s_{k+1} 在 𝔽_pˣ 中有阶 p−1，此处 s_{n+1}=s₁。邻差断言为 ∀ p,n，若 p 为素数且 p = 2n+1 > 13，则 ∃ d 为 1,…,n 的置换，使 ∀ k = 1,…,n，d_k−d_{k+1} 在 𝔽_pˣ 中有阶 p−1，此处 d_{n+1}=d₁。对同一个合格 p，可分别选取 s 和 d。两断言共同适用时，原文允许两个见证独立。原文末边为 i_n+i₁ 和 i_n−i₁，首尾值由各自置换确定。固定文本第 424–428 行以及源清单和两个独立候选均保留这一分支结构。https://arxiv.org/pdf/1309.1679v9#page=10\n\n对照提供的两个第二部分候选，双语陈述分别沿用各自的严格阈值、邻和或有向邻差及其闭合项。候选 Target 分别以 Nat.Prime p、p = 2 * n + 1 和 19 < p 或 13 < p 作前件。奇性由等式给出，每个允许的素数确定唯一的 n。Fin n ≃ Fin n 后用 j.val+1 标号，正好取 1,…,n，各取一次。因 1 ≤ j.val+1 ≤ n < p，这些代表元嵌入 ZMod p 后仍互异。先转到 ZMod p 再运算，所以差可为负整数在域中的剩余类，不涉及自然数截断减法。Fin n 的末位回到零号索引。和的方向可交换，差以当前项为被减数，以后继为减数。逆转读序会对每个有向差取负。整体存在性可以经倒序转换两种记号方向，但同一见证的末边和逐边校验须保持源方向。上述第二部分的公式来自所供候选及固定 PDF，本记录的 Target 与两条管理引文均明确定位第一部分。https://arxiv.org/pdf/1309.1679v9#page=10\n\n第二部分的数值边界按素数检验。和的前件在 p = 19 处失败，最小合格值为 p = 23、n = 11。差的前件在 p = 13 处失败，最小合格值为 p = 17、n = 8，p = 19 仍属差分支。在各例中，固定首个标号仅用于枚举旋转代表。独立小范围计算得到 p = 23 的和见证 (1,4,3,2,5,6,8,7,10,11,9)，依序的模 23 邻和为 (5,7,5,7,11,14,15,17,21,20,10)，均有阶 22。得到 p = 17 的差见证 (1,4,7,2,5,8,3,6)，其模 17 的邻差为 (14,14,5,14,14,5,14,5)，均有阶 16。p = 19 的差见证 (1,5,2,8,6,3,9,7,4) 的模 19 邻差为 (15,3,13,2,3,13,2,3,3)，均有阶 18。末边 4−1 = 3 有阶 18，反向的 1−4 ≡ 16 mod 19 只有阶 9。这直接区分同一见证的差分方向。以上三个小例由本次检查产生，论文报告的有限范围检查另归原文。\n\n评注 3.5(a) 位于第 10–11 页，原文报告第一部分对 q < 545 的素数阶及第二部分对 p < 545 的素数已检验。与陈述联读，对应 7 < q < 545、19 < p < 545 和 13 < p < 545 的相应素数实例。本次独立复算作者所给 𝔽₉、𝔽₁₁ 两例。九阶域以 x² = −1 计算，首尾闭合和为 (x+1)+0，四个可能的本原邻和为 ±x±1。十一阶循环的闭合和为 2+0，其阶为 10。两个循环的全部边值与实现回执一致，证据的覆盖只及这些逐项复算和三项小素数例。评注 3.5(b) 对 q > 3 取 a_i=g^{i−1}，i = 1,…,q−1。因 g 循环遍历非零元，首尾也适用 a_{i+1}=g a_i，故相邻的和、差分别为 (1+g)a_i、(1−g)a_i。g 的阶大于 2，两个乘数皆非零，所以各自遍历全部非零元，从而各自互异，并且各含乘法单位元 1。该观察的作用是说明互异性。第 3 页定理 1.5 的排列及边值都在非零平方元集合中，奇阶域的本原元是非平方元。第 11–12 页的猜想 3.8 使用偏移邻积，第 12 页的猜想 3.9 使用固定首尾的整数排列和互素条件。固定目录的既有题号与成果状态来自 3.9。https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11 https://arxiv.org/pdf/1309.1679v9#page=12\n\n冻结管理快照 admin-current.json 与 registered-context.json 的 body 相等。永久题号为 L4H-20261215-035538-292A-SunHouPrimitiveCyclicSumsInFiniteFields，内部编号为 6b20ba3a6b60a4682e2f292a，登记修订为 1。coordinates.json 与 review-context.json 和原审核入口去除操作标识后的对象一致，固定来源提交 2344a94a90f69d20f18db7e611d81b7c32fd7a24，静态审核入口状态为 awaiting_review。README 第 1 行去标题标记后的文字及第 5、9、13 行分别与管理端原字段、英文翻译及预览的标题、陈述、出处和假设逐字相等。中文的相应四字段与所供第一部分候选一致。候选到管理端另新增本地化学科标签。Target 与管理字段 leanStatement 及第一部分候选文件的 UTF-8 字节完全相同，含末尾换行。重算 Target SHA-256 为 8525fc632d3a5a6c6f88a030d449714038f3579f8cd6e36651e1ddc21006c07c，吻合候选回执与审核坐标。README SHA-256 为 aaed3e5053219e68f74020b3fcdeeffa335f0885ae53b076ec47268e50193cd4。三个候选 JSON 与三个候选 Target 均复算摘要并与实现回执匹配。\n\n管理登记的第一引文在中英文均定位猜想 3.5(i) 的全文，角色为 original-conjecture。origin.proposers 和 targetRegistration.authors 均列 Zhi-Wei Sun、Qing-Hu Hou，与题头共同提出的记载一致。中文来源用孙智伟与侯庆虎署名，论文书目作者为孙智伟。origin.year 是 2013，origin.sourceYear 是 2020，与引文注明的 v9 相符。第二引文在两种语言中定位评注 3.5(a) 第 10–11 页，普通引用的内容是素数阶检查和九阶、十一阶见证。正式登记类型为 open-question。对本条的通过结论限于来源、题面、归功和冻结目标的静态对应。实现回执的公开查重和后续解答状态仍为待确认。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+  "source_digest": "aaed3e5053219e68f74020b3fcdeeffa335f0885ae53b076ec47268e50193cd4",
+  "target_id": "proposition"
+}

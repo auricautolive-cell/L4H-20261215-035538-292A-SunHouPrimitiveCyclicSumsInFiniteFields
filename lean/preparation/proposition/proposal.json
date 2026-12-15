@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb F_q$ be any finite field",
+      "id": "finite-field",
+      "lean_fragment": "∀ (F : Type) [Field F] [Fintype F],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q>7$",
+      "id": "strict-order-bound",
+      "lean_fragment": "7 < Fintype.card F →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such field its elements can be listed exactly once",
+      "id": "field-dependent-witness",
+      "lean_fragment": "∀ (F : Type) [Field F] [Fintype F],\n    7 < Fintype.card F →\n    ∃ a : Fin (Fintype.card F) ≃ F,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its elements can be listed exactly once as $a_1,\\ldots,a_q$",
+      "id": "full-field-numbering",
+      "lean_fragment": "∃ a : Fin (Fintype.card F) ≃ F,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of $a_1+a_2,\\ldots,a_{q-1}+a_q,a_q+a_1$",
+      "id": "all-adjacent-sums",
+      "lean_fragment": "∀ i : Fin (Fintype.card F),\n        IsPrimitiveRoot (a i + a (finRotate (Fintype.card F) i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_q+a_1",
+      "id": "closing-edge",
+      "lean_fragment": "a i + a (finRotate (Fintype.card F) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "generates the multiplicative group $\\mathbb F_q^\\times$",
+      "id": "primitive-order",
+      "lean_fragment": "IsPrimitiveRoot (a i + a (finRotate (Fintype.card F) i))\n          (Fintype.card F - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2344a94a90f69d20f18db7e611d81b7c32fd7a24",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement requires one circular ordering for each eligible field. The ordering visits every element, including zero, and the condition also applies to the sum of the last and first entries.",
+      "credit": "Zhi-Wei Sun and Qing-Hu Hou jointly posed the conjecture. Sun’s paper reports a bounded check for prime fields and gives explicit circles for fields of orders nine and eleven.",
+      "motivation": "Sun and Hou ask whether the elements of every finite field with more than seven elements can be arranged in a circle so that the sum of every neighboring pair generates the field’s multiplicative group.",
+      "statement": "Prove or disprove that for every such field its elements can be listed exactly once as $a_1,\\ldots,a_q$ so that each of $a_1+a_2,\\ldots,a_{q-1}+a_q,a_q+a_1$ generates the multiplicative group $\\mathbb F_q^\\times$.",
+      "title": "Sun–Hou Conjecture 3.5(i) on primitive cyclic sums in finite fields"
+    },
+    "zh": {
+      "contribution": "冻结命题要求每个符合条件的有限域各有一份循环排列。零元也须列入，末项与首项之和同样须为本原元。",
+      "credit": "这个猜想由孙智伟和侯庆虎共同提出。孙智伟在论文中报告了有限范围内的素数阶检验，并列出九阶域和十一阶域的具体循环。",
+      "motivation": "孙智伟和侯庆虎问，元素超过七个的任一有限域，能否将所有元素各用一次排成一圈，使每对相邻元素之和都生成该域的乘法群。",
+      "statement": "证明或反驳：对每个这样的有限域，都可以将全体元素各列一次，记作 $a_1,\\ldots,a_q$，使 $a_1+a_2,\\ldots,a_{q-1}+a_q,a_q+a_1$ 均为乘法群 $\\mathbb F_q^\\times$ 的生成元。",
+      "title": "孙智伟与侯庆虎关于有限域循环邻和为本原元的猜想 3.5(i)"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-035538-292A-SunHouPrimitiveCyclicSumsInFiniteFields",
+  "review_scope": {
+    "boundary_cases": "q = 7 排除，q = 8 纳入，q 无上界。第一条边和闭合边分别来自 i = 0 和 i = q−1。两条同源分支的严格阈值分别排除 p = 19 和 p = 13，其最小纳入素数分别为 p = 23 和 p = 17。",
+    "correspondence": {
+      "conclusion": "对每个满足 q > 7 的 F，有一个 a : Fin q ≃ F，使所有 i : Fin q 均满足 IsPrimitiveRoot (a i + a (finRotate q i)) (q−1)。因此同一个编号遍历全域并使所有邻和生成乘法群。",
+      "correspondence": "README 第 5、13 行及管理登记的中英文题面一致地表达 ∀ F，q > 7 → ∃ a，∀ i 的次序和全部循环邻和的乘法生成条件。Target 第 4–9 行分别给出域与基数条件、全域双射、循环后继、本原谓词及精确阶。两向读法按 a_k ↔ a(k−1) 对应。",
+      "definitions": "若 q = |F|，则 𝔽_qˣ 是 F 的非零元素组成的有限乘法群，其阶为 q−1。一个元素为本原元当且仅当它非零、其乘法阶恰为 q−1。编号是从 q 个位置到全域的双射。纸面从 1 开始编号，Lean 从 0 开始。finRotate q 是循环后继置换。",
+      "hypotheses": "先任取带 Field F 和 Fintype F 的 F，再取 q = Fintype.card F，题设为 7 < q。q 可为任一合格素数幂，包括偶阶和合数阶。",
+      "reviewer": "site-review-Uj-9bFZaubAUG6h9PiJDlK0X-Rj5YcHaA-J-LzDAwz8",
+      "scope": "本记录登记猜想 3.5(i) 全文。猜想 3.5(ii) 另有两个独立存在性断言。若 p = 2n+1 是奇素数，邻和分支以 p > 19 为前提，当前项减后继项的邻差分支以 p > 13 为前提。二者均循环遍历 1,…,n，各自有存在量词，末边分别是 i_n+i₁ 和 i_n−i₁。两分支及其候选稿的复核见审查总论。https://arxiv.org/pdf/1309.1679v9#page=10",
+      "source_statement": "固定 arXiv:1309.1679v9 的 PDF 第 10 页与印刷页码 10 一致。猜想 3.5 题头写 “(joint with Qing-Hu Hou)”。第一部分日期为 2013-09-05。排版归一后的原文是 “For any finite field 𝔽_q with q > 7, there is a numbering a₁, …, a_q of all the elements of 𝔽_q such that all the q sums a₁+a₂, a₂+a₃, …, a_{q−1}+a_q, a_q+a₁ are primitive elements of 𝔽_q.” https://arxiv.org/pdf/1309.1679v9#page=10"
+    },
+    "dependencies": "Target 导入 Mathlib，使用有限域结构、Fintype.card、有限索引 Fin、类型等价 Equiv、finRotate 及 IsPrimitiveRoot。关键对应为有限域的非零元群阶、乘法阶的定义，以及循环后继在最后索引的回绕。",
+    "domains": "冻结式的顶点是全域 F，包括 0。索引为 Fin q。边值由 F 的加法取值，本原性在 F 的非零乘法群中解释。第二部分的顶点是 1,…,n 的整数代表，边值在 ZMod p 中解释。",
+    "nonvacuity": "特征为 2 的 𝔽₈ 可按 x ↦ x+1 的四对构造满足条件的循环。复算也确认评注的 𝔽₉、𝔽₁₁ 两份编号通过含闭合边的全部本原性检查。第二部分另对首个允许素数的实例作了独立算术核对。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+    "preparer": "site-publication-2344a94a90f69d20f18db7e611d81b7c32fd7a24",
+    "reviewer": "site-review-Uj-9bFZaubAUG6h9PiJDlK0X-Rj5YcHaA-J-LzDAwz8",
+    "source_sha256": "aaed3e5053219e68f74020b3fcdeeffa335f0885ae53b076ec47268e50193cd4",
+    "target_digest": "8525fc632d3a5a6c6f88a030d449714038f3579f8cd6e36651e1ddc21006c07c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun",
+      "Qing-Hu Hou"
+    ],
+    "locator": "Conjecture 3.5(i), printed and PDF page 10, entire first part, dated 5 September 2013",
+    "path": "README.md",
+    "prior_credit": "Sun and Hou posed the conjecture. Remark 3.5(a) reports a check for primes below 545 and gives explicit cycles for the fields of orders nine and eleven.",
+    "revision": "2344a94a90f69d20f18db7e611d81b7c32fd7a24",
+    "sha256": "aaed3e5053219e68f74020b3fcdeeffa335f0885ae53b076ec47268e50193cd4"
+  },
+  "source_digest": "aaed3e5053219e68f74020b3fcdeeffa335f0885ae53b076ec47268e50193cd4",
+  "sources": {
+    "README.md": {
+      "sha256": "aaed3e5053219e68f74020b3fcdeeffa335f0885ae53b076ec47268e50193cd4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F],\n    7 < Fintype.card F →\n    ∃ a : Fin (Fintype.card F) ≃ F,\n      ∀ i : Fin (Fintype.card F),\n        IsPrimitiveRoot (a i + a (finRotate (Fintype.card F) i))\n          (Fintype.card F - 1)\n",
+    "state": "preparing",
+    "target_digest": "8525fc632d3a5a6c6f88a030d449714038f3579f8cd6e36651e1ddc21006c07c"
+  },
+  "target_id": "proposition"
+}
