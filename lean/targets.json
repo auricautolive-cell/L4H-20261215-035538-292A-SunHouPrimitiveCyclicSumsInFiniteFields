@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-035538-292A-SunHouPrimitiveCyclicSumsInFiniteFields",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8525fc632d3a5a6c6f88a030d449714038f3579f8cd6e36651e1ddc21006c07c",
+      "source": {
+        "revision": "2344a94a90f69d20f18db7e611d81b7c32fd7a24",
+        "path": "README.md",
+        "sha256": "aaed3e5053219e68f74020b3fcdeeffa335f0885ae53b076ec47268e50193cd4",
+        "authors": [
+          "Zhi-Wei Sun",
+          "Qing-Hu Hou"
+        ],
+        "locator": "Conjecture 3.5(i), printed and PDF page 10, entire first part, dated 5 September 2013",
+        "prior_credit": "Sun and Hou posed the conjecture. Remark 3.5(a) reports a check for primes below 545 and gives explicit cycles for the fields of orders nine and eleven."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every such field its elements can be listed exactly once as $a_1,\\ldots,a_q$ so that each of $a_1+a_2,\\ldots,a_{q-1}+a_q,a_q+a_1$ generates the multiplicative group $\\mathbb F_q^\\times$.",
+          "title": "Sun–Hou Conjecture 3.5(i) on primitive cyclic sums in finite fields",
+          "value": "A formal statement fixes the existence of a cycle through the entire field, including zero, under the same primitive-element condition on every edge."
+        },
+        "zh": {
+          "statement": "证明或反驳：对每个这样的有限域，都可以将全体元素各列一次，记作 $a_1,\\ldots,a_q$，使 $a_1+a_2,\\ldots,a_{q-1}+a_q,a_q+a_1$ 均为乘法群 $\\mathbb F_q^\\times$ 的生成元。",
+          "title": "孙智伟与侯庆虎关于有限域循环邻和为本原元的猜想 3.5(i)",
+          "value": "形式化目标刻画经过有限域全体元素（包括零元）的循环，并要求每条边的邻和都是本原元。"
+        }
+      }
+    }
+  }
 }
